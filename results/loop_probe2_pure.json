@@ -1,0 +1,19 @@
+{
+  "corr_model_log": 0.5361238787632004,
+  "corr_model_appeal": 0.1701552848364044,
+  "corr_log_appeal": 0.40695855375063705,
+  "verdict_corr": "继承闭环：更像日志而非吸引力",
+  "gini_model": 0.8503994570061124,
+  "gini_log": 0.713706521921042,
+  "top10_model": 0.734036706130667,
+  "top10_log": 0.5771866707088065,
+  "eff_items_model": 1458.39742096156,
+  "eff_items_log": 2536.5707458785487,
+  "buried_share_log": 0.008951854954231387,
+  "buried_share_model": 0.017426571781262466,
+  "buried_share_uniform": 0.06810766721044045,
+  "verdict_buried": "模型份额高于日志，但仍低于均匀分配 —— 提升更像分散化副产品，不是主动挖掘",
+  "n_buried": 501,
+  "n_items": 7356,
+  "note": "模型三头因子化，非自回归；与 OneRec 的 AR-SID 生成有差异"
+}
