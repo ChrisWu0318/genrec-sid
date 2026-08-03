@@ -1,0 +1,12 @@
+{
+  "dataset": "pure",
+  "n_items": 7356,
+  "spearman": 0.40695855375063705,
+  "pearson": 0.340622195245676,
+  "gain_upper_bound": 0.8413642508578798,
+  "buried_frac": 0.06810766721044045,
+  "buried_exposure_share": 0.008951854954231387,
+  "over_frac": 0.06987493202827624,
+  "over_exposure_share": 0.07343236575809518,
+  "verdict": true
+}

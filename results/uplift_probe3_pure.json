@@ -1,0 +1,14 @@
+{
+  "segments": 4,
+  "min_cell": 15,
+  "n_cells": 9900,
+  "n_items": 3418,
+  "var_total": 0.03902103991525619,
+  "share_item": 0.794465157259769,
+  "share_seg": 0.033617864238721096,
+  "share_inter": 0.16926082165458278,
+  "noise_var": 0.008559682480078412,
+  "true_inter_share": 0.0,
+  "r2_resid": 0.020384710551658424,
+  "verdict": false
+}
