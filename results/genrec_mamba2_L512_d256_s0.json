@@ -1,0 +1,78 @@
+{
+  "config": {
+    "arch": "mamba2",
+    "maxlen": 512,
+    "d": 256,
+    "d_state": 128,
+    "layers": 2,
+    "epochs": 3,
+    "batch": 8,
+    "lr": 0.001,
+    "seed": 0,
+    "amp": true,
+    "workers": 4
+  },
+  "backend": "mamba2/SSD(d_state=128)",
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.9242,
+      "epoch_s": 20.8,
+      "peak_mb": 2474.4,
+      "recall@1": 0.06323,
+      "recall@5": 0.27379,
+      "recall@10": 0.54618,
+      "ndcg@1": 0.31564,
+      "ndcg@5": 0.32283,
+      "ndcg@10": 0.41616,
+      "user_AUC": 0.51549,
+      "n_users": 358,
+      "avg_cand": 28.8
+    },
+    {
+      "epoch": 2,
+      "loss": 0.2582,
+      "epoch_s": 3.1,
+      "peak_mb": 2474.4,
+      "recall@1": 0.05808,
+      "recall@5": 0.28977,
+      "recall@10": 0.55232,
+      "ndcg@1": 0.30168,
+      "ndcg@5": 0.33484,
+      "ndcg@10": 0.42447,
+      "user_AUC": 0.5271,
+      "n_users": 358,
+      "avg_cand": 28.8
+    },
+    {
+      "epoch": 3,
+      "loss": 0.1368,
+      "epoch_s": 3.1,
+      "peak_mb": 2474.4,
+      "recall@1": 0.05691,
+      "recall@5": 0.2908,
+      "recall@10": 0.54771,
+      "ndcg@1": 0.31844,
+      "ndcg@5": 0.33778,
+      "ndcg@10": 0.42298,
+      "user_AUC": 0.52558,
+      "n_users": 358,
+      "avg_cand": 28.8
+    }
+  ],
+  "best": {
+    "epoch": 2,
+    "loss": 0.2582,
+    "epoch_s": 3.1,
+    "peak_mb": 2474.4,
+    "recall@1": 0.05808,
+    "recall@5": 0.28977,
+    "recall@10": 0.55232,
+    "ndcg@1": 0.30168,
+    "ndcg@5": 0.33484,
+    "ndcg@10": 0.42447,
+    "user_AUC": 0.5271,
+    "n_users": 358,
+    "avg_cand": 28.8
+  }
+}

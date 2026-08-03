@@ -1,0 +1,11 @@
+# 数据集不入库：体积大且许可不允许转载（KuaiRand 见其 LICENSE）
+data/
+*.npz
+*.tar.gz
+*.csv
+*.parquet
+*.whl
+__pycache__/
+*.pyc
+.DS_Store
+*.log
