@@ -24,7 +24,14 @@ import scipy.sparse as sp
 from sklearn.decomposition import TruncatedSVD
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-D = os.path.join(HERE, "data/KuaiRand-1K/data")
+DATASETS = {
+    "1k": ("KuaiRand-1K", ["log_standard_4_08_to_4_21_1k.csv",
+                           "log_standard_4_22_to_5_08_1k.csv"],
+           "log_random_4_22_to_5_08_1k.csv"),
+    "pure": ("KuaiRand-Pure", ["log_standard_4_08_to_4_21_pure.csv",
+                               "log_standard_4_22_to_5_08_pure.csv"],
+             "log_random_4_22_to_5_08_pure.csv"),
+}
 
 
 def residual_kmeans(X, n_layers, k, seed=0, verbose=True, mppc=256):
@@ -53,6 +60,7 @@ def residual_kmeans(X, n_layers, k, seed=0, verbose=True, mppc=256):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", choices=["1k", "pure"], default="1k")
     ap.add_argument("--dim", type=int, default=64, help="SVD 维度")
     ap.add_argument("--layers", type=int, default=3)
     ap.add_argument("--codebook", type=int, default=1024)
@@ -61,11 +69,12 @@ def main():
     a = ap.parse_args()
 
     t0 = time.time()
+    sub, std_f, rnd_f = DATASETS[a.dataset]
+    D = os.path.join(HERE, "data", sub, "data")
     std = pd.concat([pd.read_csv(os.path.join(D, f),
                                  usecols=["user_id", "video_id", "is_click"])
-                     for f in ["log_standard_4_08_to_4_21_1k.csv",
-                               "log_standard_4_22_to_5_08_1k.csv"]], ignore_index=True)
-    rnd = pd.read_csv(os.path.join(D, "log_random_4_22_to_5_08_1k.csv"),
+                     for f in std_f], ignore_index=True)
+    rnd = pd.read_csv(os.path.join(D, rnd_f),
                       usecols=["user_id", "video_id", "is_click"])
 
     items = pd.Index(pd.concat([std.video_id, rnd.video_id]).unique())
@@ -92,7 +101,7 @@ def main():
     print(f"共现矩阵 {M.shape}  非零 {M.nnz:,}  ({time.time()-t0:.0f}s)")
 
     # SVD 结果缓存：码本扫描时只有 k-means 变，SVD 可复用（省 2 分钟/次）
-    cache = os.path.join(HERE, f"data/_svd_d{a.dim}.npz")
+    cache = os.path.join(HERE, f"data/_svd_{a.dataset}_d{a.dim}.npz")
     if os.path.exists(cache):
         z = np.load(cache)
         E, items_c = z["E"], z["items"]
@@ -116,7 +125,7 @@ def main():
     uniq = len(np.unique(key))
     print(f"\n唯一 SID {uniq:,} / 物品 {len(items):,}  碰撞率 {1-uniq/len(items):.1%}")
 
-    out = os.path.join(HERE, a.out or f"data/sid_c{a.codebook}_l{a.layers}.npz")
+    out = os.path.join(HERE, a.out or f"data/sid_{a.dataset}_c{a.codebook}_l{a.layers}.npz")
     np.savez_compressed(out, item_ids=items.values, codes=codes,
                         dim=a.dim, layers=a.layers, codebook=a.codebook)
     print(f"已写入 {out}  ({time.time()-t0:.0f}s)")
